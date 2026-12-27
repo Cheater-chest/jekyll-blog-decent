@@ -1,0 +1,241 @@
+/* ============ Jekyll 博客基础样式 ============ */
+:root {
+  --bg: #ffffff;
+  --fg: #1f2933;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --border: #e5e7eb;
+  --code-bg: #f3f4f6;
+  --max-width: 720px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111827;
+    --fg: #e5e7eb;
+    --muted: #9ca3af;
+    --accent: #60a5fa;
+    --border: #374151;
+    --code-bg: #1f2937;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.75;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrapper {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* —— 顶部导航 —— */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0;
+}
+.site-header .wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.site-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+.site-nav a { margin-left: 1rem; color: var(--muted); }
+
+/* —— 正文 —— */
+main.wrapper { padding-top: 2rem; padding-bottom: 3rem; }
+
+/* —— 首页文章卡片 —— */
+.post-card { margin-bottom: 2.25rem; }
+.post-card-title { margin: 0 0 0.25rem; font-size: 1.3rem; }
+.post-card-title a { color: var(--fg); }
+.post-card-title a:hover { color: var(--accent); text-decoration: none; }
+.post-card-meta, .post-meta {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin: 0 0 0.5rem;
+}
+.post-card-excerpt { color: var(--muted); }
+
+/* —— 分页 —— */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  color: var(--muted);
+}
+
+/* —— 单篇文章 —— */
+.post-header, .page-header { margin-bottom: 1.5rem; }
+.post-title, .page-title { margin: 0 0 0.5rem; }
+.post-content img { max-width: 100%; height: auto; }
+.post-content pre {
+  background: var(--code-bg);
+  padding: 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+.post-content code {
+  background: var(--code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.post-content pre code { padding: 0; background: none; }
+.post-content blockquote {
+  margin: 1rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+/* 上一篇 / 下一篇 */
+.post-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  font-size: 0.9rem;
+}
+
+/* —— 归档页 —— */
+.archive-list { list-style: none; padding: 0; }
+.archive-list li { padding: 0.3rem 0; }
+.archive-date { color: var(--muted); margin-right: 0.75rem; font-size: 0.875rem; }
+.archive-year { margin: 1.5rem 0 0.5rem; }
+
+/* —— 404 —— */
+.not-found { text-align: center; padding: 4rem 0; }
+.not-found-title { font-size: 4rem; margin: 0 0 0.5rem; }
+
+/* —— 页脚 —— */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.site-footer .wrapper {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* —— 返回顶部按钮 —— */
+#back-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  font-size: 1rem;
+}
+#back-top.show { opacity: 1; pointer-events: auto; }
+
+/* —— 移动端 —— */
+@media (max-width: 480px) {
+  .site-nav a { margin-left: 0.75rem; }
+}
+
+/* ============ 洛谷风格特性 ============ */
+
+/* —— 提示块（写作：> 内容 换行后写 {: .tip}）—— */
+.post-content blockquote.tip,
+.post-content blockquote.warning,
+.post-content blockquote.danger,
+.post-content blockquote.success {
+  border-left: 4px solid;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+}
+.post-content blockquote.tip     { border-color: #10b981; background: rgba(16, 185, 129, 0.08); }
+.post-content blockquote.warning { border-color: #f59e0b; background: rgba(245, 158, 11, 0.08); }
+.post-content blockquote.danger  { border-color: #ef4444; background: rgba(239, 68, 68, 0.08); }
+.post-content blockquote.success { border-color: #3b82f6; background: rgba(59, 130, 246, 0.08); }
+.post-content blockquote.tip::before,
+.post-content blockquote.warning::before,
+.post-content blockquote.danger::before,
+.post-content blockquote.success::before {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.post-content blockquote.tip::before     { content: "💡 提示"; color: #10b981; }
+.post-content blockquote.warning::before { content: "⚠️ 警告"; color: #f59e0b; }
+.post-content blockquote.danger::before  { content: "🚫 注意"; color: #ef4444; }
+.post-content blockquote.success::before { content: "✅ 成功"; color: #3b82f6; }
+.post-content blockquote.tip p,
+.post-content blockquote.warning p,
+.post-content blockquote.danger p,
+.post-content blockquote.success p { margin: 0.25rem 0 0; }
+
+/* —— 表格 —— */
+.post-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  font-size: 0.925rem;
+}
+.post-content th, .post-content td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+.post-content th { background: var(--code-bg); }
+
+/* —— 折叠块 —— */
+.post-content details {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  margin: 1rem 0;
+}
+.post-content details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* —— KaTeX 显示公式居中留白 —— */
+.post-content .katex-display { margin: 1.25rem 0; overflow-x: auto; overflow-y: hidden; }
+
+/* —— giscus 评论区 —— */
+.post-comments {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+.comments-title { margin: 0 0 1rem; font-size: 1.1rem; }
+
+/* —— footer 实时时间 —— */
+.footer-time { text-align: right; font-variant-numeric: tabular-nums; }

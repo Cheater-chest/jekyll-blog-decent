@@ -35,18 +35,7 @@ plugins:
 
 # —— 分页 ——
 paginate: 5
-paginate_path: "/page:num/"
-
-giscus:
-  repo: "Cheater-chest/blog"   # 形如 用户名/仓库名
-  repo-id: "R_kgDOUoih2A"
-  category: "Q&A"
-  category-id: "DIC_kwDOUoih2M4DGgmw"
-  mapping: url
-  reactions-enabled: "1"
-  emit-metadata: "0"
-  input-position: bottom
-  lang: zh-CN
+paginate_path: "/page:num/" 
 
 # —— 不参与构建的文件/目录 ——
 exclude:

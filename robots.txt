@@ -1,0 +1,28 @@
+---
+layout: null
+sitemap: false
+---
+# robots.txt for {{ site.title }}
+# 生成于 Jekyll，部署后位于站点根目录
+
+# —— 通用爬虫：允许抓取全站 ——
+User-agent: *
+Allow: /
+
+# —— 拒绝 AI 训练类爬虫 ——
+# 注意：这是"君子协定"，正规爬虫会遵守，恶意采集器不会。真正的拦截请用 Cloudflare WAF。
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: PerplexityBot
+User-agent: Amazonbot
+User-agent: Applebot-Extended
+User-agent: Meta-ExternalAgent
+User-agent: Bytespider
+Disallow: /
+
+# —— 站点地图 ——
+Sitemap: {{ site.url }}{{ site.baseurl }}/sitemap.xml

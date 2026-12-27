@@ -1,0 +1,60 @@
+# ============================================================
+# Jekyll 站点主配置（GitHub Pages 用）
+# 部署前必改：把下面所有 username 替换成你的 GitHub 用户名
+# ============================================================
+
+# —— 站点信息 ——
+title: "ZSYZ_CPY 的博客"
+author: Luogu@ZSYZ_CPY
+description: >-
+  I will upload sone articles from Luogu and others.
+
+# —— 部署地址 ——
+# 用户页（仓库名 username.github.io）：https://username.github.io
+# 项目页（普通仓库）：https://username.github.io/仓库名
+url: "https://zsjzqwq.great_site.net"
+baseurl: "/blog"                # 项目页部署时改为 "/仓库名"，例如 "/blogs"
+repository: "Cheater-chest/blog"
+
+# —— 语言与时区 ——
+lang: zh-CN
+timezone: Asia/Guangdong
+
+# —— 写作与构建 ——
+markdown: kramdown
+highlighter: rouge
+permalink: /:title/
+excerpt_separator: "\n\n"
+
+# —— 插件（均在 GitHub Pages 白名单内）——
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-paginate
+
+# —— 分页 ——
+paginate: 5
+paginate_path: "/page:num/"
+
+giscus:
+  repo: "Cheater-chest/blog"   # 形如 用户名/仓库名
+  repo-id: "R_kgDOUoih2A"
+  category: "Q&A"
+  category-id: "DIC_kwDOUoih2M4DGgmw"
+  mapping: url
+  reactions-enabled: "1"
+  emit-metadata: "0"
+  input-position: bottom
+  lang: zh-CN
+
+# —— 不参与构建的文件/目录 ——
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - template.md
+  - CONTRIBUTING.md
+  - assets/katex/LICENSE
+  - LICENSE
+  - LICENSE_CONTENT.md
